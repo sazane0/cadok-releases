@@ -1,0 +1,109 @@
+CADOK Proprietary Beta Evaluation License
+
+Copyright (c) 2026 CADOK Team. All rights reserved.
+
+This software, including all binaries, WebAssembly modules, executables,
+installers, and associated documentation files (collectively, the "Software"),
+is proprietary and confidential intellectual property of CADOK Team.
+
+1. Scope and Grant of License (Web, Windows, macOS Beta):
+   Subject to your strict compliance with the terms of this License, CADOK Team
+   grants you a limited, non-exclusive, non-transferable, non-sublicensable,
+   revocable license to:
+   (a) access and use the publicly hosted Web version of the Software; and
+   (b) download, install, and execute the Beta desktop versions (including
+       Windows and macOS binaries) on devices you own or control,
+   solely for evaluation, testing, and general drawing purposes free of charge
+   during the Beta period.
+
+2. Revocation, Termination, and Future Commercialization:
+   (a) This License is temporary and revocable at any time. CADOK Team reserves
+       the right, in its sole discretion, to modify, suspend, or terminate this
+       License or the free availability of the Beta Software at any time upon
+       notice (via the official website, repository, release notes, or within
+       the Software), including upon the release of a commercial or paid
+       version.
+   (b) Upon termination or expiration of this License, all rights granted to you
+       hereunder immediately cease. Even if a previously downloaded Beta binary
+       continues to operate technically without an online enforcement mechanism,
+       any continued use after termination constitutes unauthorized use and a
+       material breach of this License. You must promptly cease all use of the
+       Software and uninstall or destroy all copies in your possession.
+
+3. Restrictions:
+   Except as expressly permitted above or under a separate written agreement
+   executed by CADOK Team, you shall not, and shall not permit any third party to:
+   (a) copy (except as reasonably necessary for authorized installation,
+       normal runtime execution in memory, or archival backup), modify, adapt,
+       translate, or create derivative works based on the Software;
+   (b) distribute, redistribute, sublicense, rent, lease, lend, sell, resell,
+       or host/provide the Software as a service (including SaaS or service
+       bureau use) to any third party;
+   (c) reverse engineer, decompile, disassemble, or otherwise attempt to derive
+       the source code, underlying algorithms, data structures, or file format
+       implementations of the Software (including native binaries and
+       WebAssembly modules), except to the limited extent expressly permitted by
+       applicable mandatory law;
+   (d) remove, obscure, or alter any copyright notices, trademark notices,
+       "Beta" designations, or third-party notices included in the Software; or
+   (e) use the Software to develop a competing CAD product, publish unauthorized
+       performance benchmarks, or extract/scrape outputs or internal data for
+       training artificial intelligence or machine learning models.
+
+4. Feedback:
+   If you provide CADOK Team with any bug reports, suggestions, feature
+   requests, or other feedback regarding the Software ("Feedback"), you grant
+   CADOK Team a perpetual, irrevocable, worldwide, royalty-free, transferable
+   license to use, modify, and incorporate such Feedback into the Software or
+   other products without any obligation or compensation to you.
+
+5. Trademarks and No Affiliation:
+   This License does not grant you any right, title, or interest in any
+   trademarks, service marks, or trade names of CADOK Team or any third party.
+   CADOK is an independent software project and is not affiliated with,
+   endorsed by, or sponsored by any third-party CAD software vendors.
+
+6. Beta Disclaimer, CAD Responsibility, and Limitation of Liability:
+   (a) Beta Nature: THE SOFTWARE IS A PRE-RELEASE BETA VERSION AND MAY CONTAIN
+       DEFECTS, ERRORS, OR UNFINISHED FEATURES. BACKWARD COMPATIBILITY OF
+       PROJECT FILES, SETTINGS, OR OUTPUTS IS NOT GUARANTEED.
+   (b) AS-IS Warranty Disclaimer: THE SOFTWARE IS PROVIDED "AS IS" AND "AS
+       AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+       BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+       PARTICULAR PURPOSE, ACCURACY, AND NONINFRINGEMENT.
+   (c) CAD / Engineering Verification: YOU ACKNOWLEDGE THAT CAD SOFTWARE IS A
+       DRAFTING AID AND NOT A SUBSTITUTE FOR PROFESSIONAL JUDGMENT. CADOK TEAM
+       DOES NOT GUARANTEE THE GEOMETRIC ACCURACY OR INTEGRITY OF CALCULATIONS,
+       DIMENSIONS, OR EXPORTED FILES (INCLUDING DXF, JWW, SFC, AND PDF). YOU
+       ARE SOLELY RESPONSIBLE FOR INDEPENDENTLY VERIFYING ALL DRAWINGS AND
+       OUTPUTS BEFORE RELYING ON THEM FOR DESIGN, CONSTRUCTION, OR MANUFACTURING.
+   (d) Limitation of Liability: TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE
+       LAW, EXCEPT IN CASES OF WILLFUL MISCONDUCT OR GROSS NEGLIGENCE BY CADOK
+       TEAM, IN NO EVENT SHALL CADOK TEAM OR ITS AUTHORS OR COPYRIGHT HOLDERS BE
+       LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+       CONSEQUENTIAL DAMAGES (INCLUDING LOSS OF DATA, BUSINESS INTERRUPTION, OR
+       DESIGN/CONSTRUCTION DEFECTS) ARISING OUT OF OR IN CONNECTION WITH THE
+       USE OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
+       OF SUCH DAMAGES. WHERE LIABILITY CANNOT BE EXCLUDED UNDER APPLICABLE LAW,
+       CADOK TEAM'S AGGREGATE LIABILITY SHALL BE LIMITED TO DIRECT AND ORDINARY
+       DAMAGES ACTUALLY INCURRED, CAPPED AT THE AMOUNT PAID BY YOU FOR THE
+       SOFTWARE (OR JPY 1,000 IF PROVIDED FREE OF CHARGE).
+
+7. Third-Party Software:
+   The Software incorporates third-party open-source components subject to their
+   respective license terms, as listed in THIRD_PARTY_NOTICES.txt. Nothing in
+   this License limits your rights under, or grants you rights that supersede,
+   the terms of any applicable third-party open-source license.
+
+8. Export Control:
+   You agree to comply with all applicable export control and trade sanctions
+   laws and regulations, and shall not export, re-export, or transfer the
+   Software in violation of such laws.
+
+9. Governing Law, Jurisdiction, and Severability:
+   This License shall be governed by and construed in accordance with the laws
+   of Japan, without regard to its conflict of law principles. Any dispute
+   arising out of or relating to this License shall be subject to the exclusive
+   jurisdiction of the Tokyo District Court as the court of first instance. If
+   any provision of this License is held to be invalid or unenforceable, the
+   remaining provisions shall remain in full force and effect.
