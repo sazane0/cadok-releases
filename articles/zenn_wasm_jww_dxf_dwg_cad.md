@@ -8,15 +8,13 @@ published: false
 
 Rust + `wgpu` + `egui` で開発した 2D 建築・製図 CAD **「CADOK」** の WEB 版では、`.jww`（Jw_cad）、`.dxf` / `.dwg`（AutoCAD 系）、`.sfc`（SXF P21）を外部サーバーへ一切アップロードせず、ブラウザ内のローカルメモリだけで閲覧・編集・縮尺付き PDF 書き出しまで行えます。
 
-- **公式サイト**: https://cad.ofkanazawa.com/
+![WEB版で図面を開いた画面](/images/showcase_layers.png)
+
 - **WEB版（登録不要・ブラウザ完結）**: https://cad.ofkanazawa.com/app/
+- **公式サイト**: https://cad.ofkanazawa.com/
 - **JWW ブラウザ・Mac 対応ガイド**: https://cad.ofkanazawa.com/guides/jww-browser.html
 
-※ 全体アーキテクチャや MCP 連携については、シリーズの他記事もあわせてご覧ください。
-- [全体設計編：Rust + wgpu + egui で2D建築CADを作った話（公開後にURL差し替え）](#)
-- [AI・MCP連携編：「普段は推論0%」の2D CADにMCPサーバーを繋ぐ設計（公開後にURL差し替え）](#)
-
-![WEB版で図面を開いた画面](/images/showcase_layers.png)
+本記事では、**「機密図面を外部サーバーに送らずブラウザ内で完結させる技術構成」** と、**「JWW のグループ縮尺を 1:1 モデル空間へ正規化する変換方針」** について解説します。
 
 ---
 
@@ -27,8 +25,6 @@ Rust + `wgpu` + `egui` で開発した 2D 建築・製図 CAD **「CADOK」** �
 CADOK の WEB 版は、`cadok-app` を [Trunk](https://trunkrs.dev/) で `wasm32-unknown-unknown` 向けにビルドした静的アセット群です。初回アクセス時に Wasm バイナリとフォント等の同一オリジンアセットを読み込んだ後は、ファイルを解析してサーバーへ送る通信処理自体が存在しません。
 
 ファイル入出力もブラウザ標準 API のみで完結させています。読み込み時はブラウザのローカルメモリ上へバイト列を展開してパースし、書き出し時（`.dxf` / `.dwg` / `.jww` / `.pdf`）は `web-sys` の `Blob` と `Url::create_object_url_with_blob`、`HtmlAnchorElement` を組み合わせてローカルへ直接ダウンロードさせます。
-
-![汎用CADモードでの作図・編集画面](/images/showcase_modern_cad.png)
 
 ---
 
@@ -57,6 +53,8 @@ CADOK は独立して開発されたソフトウェアであり、Jw_cad の公�
 ## 3. 閲覧した図面をそのまま直せる 2 種類の操作モード
 
 ブラウザ上で図面を開いて確認したあと、少しだけ修正して PDF や DXF で返したい場面に対応するため、操作モードはステータスバーからワンクリックで切り替えられます。
+
+![汎用CADモードでの作図・編集画面](/images/showcase_modern_cad.png)
 
 - **JW操作モード**: 左クリック（任意点・作図）と右クリック（端点・交点スナップ読取／消去コマンド時は一発消去）の分離、右ボタンドラッグのクロックメニュー（12方向×内外周等）、両ボタンドラッグによるズーム・移動。
 - **汎用CADモード**: 左ドラッグによる窓／交差選択、グリップ編集、OSNAP（`F3`）、直交モード（`F8`）、右クリックコンテキストメニュー。

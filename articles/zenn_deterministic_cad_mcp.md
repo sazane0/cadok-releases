@@ -1,5 +1,5 @@
 ---
-title: "「普段は推論0%」の2D CADにローカルMCPサーバーを繋いでAI作図させる設計"
+title: "Rust製2D CADにローカルMCPサーバーを自作してAI作図させる設計（自動起動・安全策）"
 emoji: "🤖"
 type: "tech"
 topics: ["mcp", "rust", "ai", "cad", "claudecode"]
@@ -10,13 +10,13 @@ CAD に AI を組み込もうとすると、「普段の手動製図まで AI �
 
 Rust + `wgpu` + `egui` 製の 2D 建築 CAD **「CADOK」**（Windows デスクトップ版公開中／macOS 版準備中）では、この課題を避けるため **「普段は推論 0%、必要なときだけ MCP（Model Context Protocol）経由で AI に任せる」** という分離アーキテクチャを採用しています。
 
+![MCP経由でAIが平面図を作図するデモ](/images/showcase_ai.gif)
+
 - **公式サイト**: https://cad.ofkanazawa.com/
 - **CAD × AI（MCP）連携ガイド**: https://cad.ofkanazawa.com/guides/cad-mcp-ai.html
 - **Windows ベータ版リリース**: https://github.com/sazane0/cadok-releases/releases
 
-※ 全体構成やブラウザ（Wasm）版については、シリーズの他記事もご参照ください。
-- [全体設計編：Rust + wgpu + egui で2D建築CADを作った話（公開後にURL差し替え）](#)
-- [Wasm・フォーマット互換編：サーバー送信なしでJWW/DXF/DWGを開く設計（公開後にURL差し替え）](#)
+本記事では、**外部 MCP SDK に頼らず Rust で実装した `cadok-mcp` の通信・自動起動の仕組み** と、**LLM に誤作図・不正ファイルアクセスをさせないガードレール設計** を解説します。
 
 ---
 
@@ -67,8 +67,6 @@ MCP ツールの導入でつまずきやすい `claude_desktop_config.json` 等�
 実際に AI クライアントへ以下のようなプロンプトを投げると、CADOK が起動して作図が行われます。
 
 > CADOK を使って、幅 6000mm × 奥行 4000mm のワンルーム平面図を描いてください。壁厚は 120mm、南側に幅 1800mm の窓、北側に幅 800mm のドアを配置し、外寸の寸法線も入れてください。
-
-![MCP経由でAIが平面図を作図するデモ](/images/showcase_ai.gif)
 
 :::message alert
 **WEB版（ブラウザ版）では AI / MCP 連携は利用できません。**
