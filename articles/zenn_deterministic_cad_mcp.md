@@ -75,6 +75,12 @@ MCP ツールの導入でつまずきやすい `claude_desktop_config.json` 等�
 
 ---
 
+## あわせて読みたい
+
+- [Rust + wgpu + egui で2D建築CADを自作｜DesktopとWasmを単一コードベースで両立した設計](https://zenn.dev/cadok/articles/zenn_rust_wasm_mcp_cad)
+
+---
+
 ## まとめ
 
 AI が MCP 経由で生成した壁・窓・寸法は、そのまま CADOK のネイティブエンティティとして 1:1 モデル空間に配置されます。下図の枠組みを AI に描かせたあと、細かい納まりや仕上げを人間が JW 操作モードや汎用 CAD モードで手直しする使い方が可能です。
