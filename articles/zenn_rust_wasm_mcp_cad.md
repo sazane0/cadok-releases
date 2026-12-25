@@ -3,7 +3,7 @@ title: "Rust + wgpu + egui で2D建築CADを自作｜DesktopとWasmを単一コ�
 emoji: "📐"
 type: "tech"
 topics: ["rust", "webassembly", "wgpu", "egui", "cad"]
-published: false
+published: true
 ---
 
 Rust（Edition 2024）と `wgpu` + `egui` を使い、Desktop 版（Windows ベータ公開中）と WebAssembly 版（ブラウザ完結）の両方で動く 2D 建築・製図 CAD **「CADOK」** を作りました。
