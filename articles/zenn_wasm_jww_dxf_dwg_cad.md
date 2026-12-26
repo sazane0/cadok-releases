@@ -3,7 +3,7 @@ title: "サーバー送信なしでJWW/DXF/DWGを開く｜Rust + WebAssembly 製
 emoji: "🌐"
 type: "tech"
 topics: ["rust", "webassembly", "cad", "dxf", "egui"]
-published: false
+published: true
 ---
 
 Rust + `wgpu` + `egui` で開発した 2D 建築・製図 CAD **「CADOK」** の WEB 版では、`.jww`（Jw_cad）、`.dxf` / `.dwg`（AutoCAD 系）、`.sfc`（SXF P21）を外部サーバーへ一切アップロードせず、ブラウザ内のローカルメモリだけで閲覧・編集・縮尺付き PDF 書き出しまで行えます。
@@ -13,6 +13,8 @@ Rust + `wgpu` + `egui` で開発した 2D 建築・製図 CAD **「CADOK」** �
 - **WEB版（登録不要・ブラウザ完結）**: https://cad.ofkanazawa.com/app/
 - **公式サイト**: https://cad.ofkanazawa.com/
 - **JWW ブラウザ・Mac 対応ガイド**: https://cad.ofkanazawa.com/guides/jww-browser.html
+- **公式 X（最新情報・動画デモ）**: https://x.com/cadofkanazawa
+- **公式 YouTube**: https://www.youtube.com/@cadok%E5%85%AC%E5%BC%8F
 
 本記事では、**「機密図面を外部サーバーに送らずブラウザ内で完結させる技術構成」** と、**「JWW のグループ縮尺を 1:1 モデル空間へ正規化する変換方針」** について解説します。
 
@@ -48,6 +50,11 @@ CADOK の WEB 版は、`cadok-app` を [Trunk](https://trunkrs.dev/) で `wasm32
 CADOK は独立して開発されたソフトウェアであり、Jw_cad の公式製品・後継・提携関係にあるものではありません。また、JWW / DXF / DWG の読み書きは独自実装による互換対応（DWG は Non-TrustedDWG）であり、すべての要素の完全再現を保証するものではありません。実務での提出前には出力結果のご確認を推奨しています。
 :::
 
+:::message
+**手元の図面で今すぐ試せます（登録不要・外部送信なし）**
+[CADOK WEB版（https://cad.ofkanazawa.com/app/）](https://cad.ofkanazawa.com/app/) を開いて、`.jww` / `.dxf` / `.dwg` / `.sfc` ファイルをブラウザへドラッグ＆ドロップするだけで表示・確認できます。
+:::
+
 ---
 
 ## 3. 閲覧した図面をそのまま直せる 2 種類の操作モード
@@ -71,4 +78,4 @@ CADOK は独立して開発されたソフトウェアであり、Jw_cad の公�
 
 ブラウザのメモリ空間とセキュリティモデルの制約上、**複数レイアウト一括 PDF 出力** や **AI / MCP 連携**（ローカルプロセス間通信が必要なため）、および非常に巨大な図面の長時間作業はデスクトップ版（Windows ベータ公開中／macOS 版準備中）向けの機能としています。
 
-※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。手元に図面ファイルがない状態でも、WEB 版（https://cad.ofkanazawa.com/app/ ）上で新規作図やサンプル図面を開いて操作感や PDF 書き出しを確認できます。
+※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。手元に図面ファイルがない状態でも、WEB 版（https://cad.ofkanazawa.com/app/ ）上で新規作図やサンプル図面を開いて操作感や PDF 書き出しを確認できます。ご感想や「この図面が開けなかった」といったフィードバックは [公式 X (@cadofkanazawa)](https://x.com/cadofkanazawa) や WEB版内の1問アンケートからお寄せください。

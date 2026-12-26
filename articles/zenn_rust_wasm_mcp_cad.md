@@ -13,6 +13,8 @@ Rust（Edition 2024）と `wgpu` + `egui` を使い、Desktop 版（Windows ベ�
 - **WEB版（登録不要・サーバー送信なし）**: https://cad.ofkanazawa.com/app/
 - **公式サイト**: https://cad.ofkanazawa.com/
 - **Windows ベータ版リリース**: https://github.com/sazane0/cadok-releases/releases
+- **公式 X（最新情報・動画デモ）**: https://x.com/cadofkanazawa
+- **公式 YouTube**: https://www.youtube.com/@cadok%E5%85%AC%E5%BC%8F
 
 本記事では、**「単一の Rust コードベースから Desktop バイナリと WebAssembly の両方を破綻なくビルド・描画する設計」** と、数万図形を扱うための **ECS（`hecs`）＋ R-tree（`rstar`）構成** でハマったポイントを中心に解説します。
 
@@ -110,4 +112,4 @@ WEB版では **AI / MCP 連携** および **複数レイアウト一括 PDF 出
 - **Windows 版（ベータ）**: 大容量図面、複数レイアウト一括 PDF 出力、ローカル MCP 連携に対応（https://github.com/sazane0/cadok-releases/releases ）
 - **macOS ネイティブ版**: 現在リリース準備中
 
-※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。まずは WEB 版で手元の図面やサンプル図面を開き、操作感や出力結果を試してみてください。
+※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。まずは WEB 版で手元の図面やサンプル図面を開き、操作感や出力結果を試してみてください。最新情報やご要望は [公式 X (@cadofkanazawa)](https://x.com/cadofkanazawa) までお寄せください。
