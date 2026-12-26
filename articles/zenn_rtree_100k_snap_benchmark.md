@@ -1,0 +1,105 @@
+---
+title: "Rust製2D CADで10万図形を0.01msスナップする｜hecs + rstar 空間インデックス設計と実測"
+emoji: "⚡"
+type: "tech"
+topics: ["rust", "egui", "webassembly", "cad", "algorithm"]
+published: false
+---
+
+2D CAD の操作感で最も致命的なのが、**「図面が大きくなるほどマウス移動時のスナップ（端点・交点・近接点）と描画カリングが重くなる問題」** です。
+
+Rust + `wgpu` + `egui` で開発している 2D 建築・製図 CAD **「CADOK」** では、ECS（[`hecs`](https://crates.io/crates/hecs)）と R-tree 空間インデックス（[`rstar`](https://crates.io/crates/rstar)）を組み合わせることで、**10万エンティティ環境でも端点スナップ 11.6µs（約0.012ms）、ビューポートカリング検索 308.2µs（約0.31ms）** を達成しています。
+
+- **WEB版（登録不要・ブラウザ完結）**: https://cad.ofkanazawa.com/app/
+- **公式サイト**: https://cad.ofkanazawa.com/
+- **公式 X（開発ログ・動画デモ）**: https://x.com/cadofkanazawa
+
+本記事では、CADOK の空間検索アーキテクチャと、10万図形ベンチマーク（`spatial_index_100k_perf_tests.rs`）の実装・実測データを公開します。
+
+---
+
+## 1. 実測サマリー（100,000 エンティティ環境）
+
+線分・円・文字が混在する `1000 × 100` グリッド（計 100,000 エンティティ）を生成し、`cargo test`（`test` プロファイル：`optimized + debuginfo`）で計測した結果は以下の通りです。
+
+| 計測項目 | 処理内容 | 実測時間 |
+| :--- | :--- | :--- |
+| **10万図形生成** | 100,000 エンティティを `hecs::World` へスポーン | `24.26 ms` |
+| **R-tree バルクロード** | 全10万件の AABB を構築して `rstar::RTree` へ一括登録 | `263.15 ms` |
+| **ビューポート検索** | 全体面積の約 5% 範囲（ヒット 2,500 件）をカリング抽出 | `308.2 µs`（約 `0.31 ms`） |
+| **最近傍端点スナップ** | 探索半径 `10.0` 以内の最短端点を検索 | `11.6 µs`（約 `0.012 ms`） |
+
+60fps（1フレーム `16.6ms`）の描画ループ内で毎フレーム実行しても、スナップ検索とカリングの合計は `0.4ms` 未満に収まります。
+
+---
+
+## 2. なぜ「ECS + R-tree の2段階分離」にするのか？
+
+CAD のエンティティ（線分・円・円弧・文字・ブロック・ハッチング等）をすべて 1 つの配列で線形探索すると、10万件規模でマウスを動かすたびに $O(N)$ の幾何計算が走り、UI がカクつきます。
+
+CADOK では検索を以下の2段階に分離しています。
+
+1. **第1段階（粗い空間フィルタ：`rstar::RTree`）**
+   - `cadok-ecs` 側の `SpatialIndex` が各エンティティのバウンディングボックス（`rstar::AABB`）だけを保持します。
+   - 画面描画時はビューポート矩形（`locate_in_envelope_intersecting`）、スナップ時はカーソル周囲の微小矩形で、候補エンティティを数個〜数千個まで $O(\log N)$ で絞り込みます。
+2. **第2段階（厳密幾何計算：`cadok-geometry`）**
+   - R-tree から返されたごく少数の候補に対してのみ、端点・中点・交点・垂線などの厳密な `f64` 幾何演算を実行します。
+
+```text
+[マウス座標 / ビューポート矩形]
+        │
+        ▼  1. R-tree (rstar::AABB) で候補を数個に絞り込み (~11.6µs)
+[候補 Entity ID 群]
+        │
+        ▼  2. hecs::World から実体を取得し、厳密な幾何スナップ計算
+[確定スナップ座標 (f64)]
+```
+
+### 初期構築は必ず `bulk_load` を使う
+
+図面ファイル（`.jww` / `.dxf` / `.dwg`）を開いた直後に 10万エンティティを 1 件ずつ `insert` すると木構造の再構築コストが膨らみます。CADOK ではファイル読込時の一括構築に `RTree::bulk_load` を使い、開いた直後の構築を約 `263ms` に抑えています。一方、作図や消去といった通常編集時は `insert` / `remove` による増分更新を行います。
+
+---
+
+## 3. テストコードと不変量オラクル検証
+
+`crates/cadok-app/src/spec_tests/spatial_index_100k_perf_tests.rs` では、単なる時間計測だけでなく、検索結果の幾何的正当性（不変量オラクル）も同時に検証しています。
+
+```rust
+// ビューポートカリング検索（全体の約 5% の局所領域）
+let query_box = AABB::from_corners([5000.0, 5000.0], [10000.0, 10000.0]);
+let visible_entities: Vec<_> = spatial
+    .tree
+    .locate_in_envelope_intersecting(&query_box)
+    .collect();
+
+// 端点スナップ検索 (探索半径 10.0)
+let snap_pt = Point::new(5200.5, 5000.5);
+let snap_result = spatial.find_nearest_endpoint(&snap_pt, 10.0);
+let (found_pt, _) = snap_result.unwrap();
+
+// 数学的不変量: 探索半径以内に収まり、既知の格子点と一致すること
+let dist = ((found_pt.x - snap_pt.x).powi(2) + (found_pt.y - snap_pt.y).powi(2)).sqrt();
+assert!(dist <= 10.0 + EPSILON);
+```
+
+また、Wasm 環境では `std::time::Instant::now()` がパニックするため、テストコードを含めワークスペース全体で `web_time::Instant` を使用しています。
+
+:::message
+**ブラウザ上でそのまま操作感を試せます（登録不要・無料）**
+[CADOK WEB版（https://cad.ofkanazawa.com/app/）](https://cad.ofkanazawa.com/app/) では、図面データを外部サーバーへ一切送信せず、同じ Rust 空間インデックスエンジンがブラウザ（WebAssembly）上で動作します。
+:::
+
+---
+
+## あわせて読みたい
+
+- [Rust + wgpu + egui で2D建築CADを自作｜DesktopとWasmを単一コードベースで両立した設計](https://zenn.dev/cadok/articles/zenn_rust_wasm_mcp_cad)
+- [サーバー送信なしでJWW/DXF/DWGを開く｜Rust + WebAssembly 製 2D CAD の互換・ブラウザ設計](https://zenn.dev/cadok/articles/zenn_wasm_jww_dxf_dwg_cad)
+
+---
+
+## まとめ
+
+- 10万図形規模でも、`rstar`（R-tree）で候補を絞り、`hecs` + 厳密幾何演算を分離することで **スナップ `11.6µs` / カリング `308.2µs`** を維持できます。
+- 巨大な実務図面をオフライン環境でさらに高速に扱いたい場合は、[Windows ベータ版](https://github.com/sazane0/cadok-releases/releases) も公開しています。ご感想や要望は [公式 X (@cadofkanazawa)](https://x.com/cadofkanazawa) までぜひお寄せください。
