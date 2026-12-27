@@ -8,7 +8,11 @@ published: true
 
 Rust + `wgpu` + `egui` で開発した 2D 建築・製図 CAD **「CADOK」** の WEB 版では、`.jww`（Jw_cad）、`.dxf` / `.dwg`（AutoCAD 系）、`.sfc`（SXF P21）を外部サーバーへ一切アップロードせず、ブラウザ内のローカルメモリだけで閲覧・編集・縮尺付き PDF 書き出しまで行えます。
 
-![WEB版で図面を開いた画面](/images/showcase_layers.png)
+![WEB版で図面を開いた画面](https://cad.ofkanazawa.com/images/showcase_layers.png)
+
+▼ ブラウザだけで JWW / DXF を開いて縮尺 PDF 出力する実演動画（約1分30秒）
+
+@[youtube](24HliLOEIok)
 
 - **WEB版（登録不要・ブラウザ完結）**: https://cad.ofkanazawa.com/app/
 - **公式サイト**: https://cad.ofkanazawa.com/
@@ -61,7 +65,7 @@ CADOK は独立して開発されたソフトウェアであり、Jw_cad の公�
 
 ブラウザ上で図面を開いて確認したあと、少しだけ修正して PDF や DXF で返したい場面に対応するため、操作モードはステータスバーからワンクリックで切り替えられます。
 
-![汎用CADモードでの作図・編集画面](/images/showcase_modern_cad.png)
+![汎用CADモードでの作図・編集画面](https://cad.ofkanazawa.com/images/showcase_modern_cad.png)
 
 - **JW操作モード**: 左クリック（任意点・作図）と右クリック（端点・交点スナップ読取／消去コマンド時は一発消去）の分離、右ボタンドラッグのクロックメニュー（12方向×内外周等）、両ボタンドラッグによるズーム・移動。
 - **汎用CADモード**: 左ドラッグによる窓／交差選択、グリップ編集、OSNAP（`F3`）、直交モード（`F8`）、右クリックコンテキストメニュー。
