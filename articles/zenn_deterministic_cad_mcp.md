@@ -3,18 +3,24 @@ title: "Rust製2D CADにローカルMCPサーバーを自作してAI作図させ
 emoji: "🤖"
 type: "tech"
 topics: ["mcp", "rust", "ai", "cad", "claudecode"]
-published: false
+published: true
 ---
 
 CAD に AI を組み込もうとすると、「普段の手動製図まで AI が勝手に『たぶんここだろう』と推測・補正し始めると、図面精度が壊れて実務で使えない」というジレンマに直面します。
 
 Rust + `wgpu` + `egui` 製の 2D 建築 CAD **「CADOK」**（Windows デスクトップ版公開中／macOS 版準備中）では、この課題を避けるため **「普段は推論 0%、必要なときだけ MCP（Model Context Protocol）経由で AI に任せる」** という分離アーキテクチャを採用しています。
 
-![MCP経由でAIが平面図を作図するデモ](/images/showcase_ai.gif)
+![MCP経由でAIが平面図を作図するデモ](https://cad.ofkanazawa.com/images/showcase_ai.gif)
+
+▼ AI（Claude / Cursor）が MCP 経由で 2D 平面図を自動作図＆手動修正する実演動画
+
+@[youtube](5pKVh-DQ6e8)
 
 - **公式サイト**: https://cad.ofkanazawa.com/
 - **CAD × AI（MCP）連携ガイド**: https://cad.ofkanazawa.com/guides/cad-mcp-ai.html
 - **Windows ベータ版リリース**: https://github.com/sazane0/cadok-releases/releases
+- **公式 X（最新情報・動画デモ）**: https://x.com/cadofkanazawa
+- **公式 YouTube**: https://www.youtube.com/@cadok%E5%85%AC%E5%BC%8F
 
 本記事では、**外部 MCP SDK に頼らず Rust で実装した `cadok-mcp` の通信・自動起動の仕組み** と、**LLM に誤作図・不正ファイルアクセスをさせないガードレール設計** を解説します。
 
@@ -78,6 +84,7 @@ MCP ツールの導入でつまずきやすい `claude_desktop_config.json` 等�
 ## あわせて読みたい
 
 - [Rust + wgpu + egui で2D建築CADを自作｜DesktopとWasmを単一コードベースで両立した設計](https://zenn.dev/cadok/articles/zenn_rust_wasm_mcp_cad)
+- [サーバー送信なしでJWW/DXF/DWGを開く｜Rust + WebAssembly 製 2D CAD の互換・ブラウザ設計](https://zenn.dev/cadok/articles/zenn_wasm_jww_dxf_dwg_cad)
 
 ---
 
@@ -85,4 +92,4 @@ MCP ツールの導入でつまずきやすい `claude_desktop_config.json` 等�
 
 AI が MCP 経由で生成した壁・窓・寸法は、そのまま CADOK のネイティブエンティティとして 1:1 モデル空間に配置されます。下図の枠組みを AI に描かせたあと、細かい納まりや仕上げを人間が JW 操作モードや汎用 CAD モードで手直しする使い方が可能です。
 
-※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。まずは [Windows ベータ版](https://github.com/sazane0/cadok-releases/releases) から試してみてください（ブラウザ上で手動製図を試したい場合は [WEB版](https://cad.ofkanazawa.com/app/) をご利用いただけます）。
+※ 本体ソフトウェアはプロプライエタリライセンス（現在無料公開中）です。まずは [Windows ベータ版](https://github.com/sazane0/cadok-releases/releases) から試してみてください（ブラウザ上で手動製図を試したい場合は [WEB版](https://cad.ofkanazawa.com/app/) をご利用いただけます）。ご感想やご要望は [公式 X (@cadofkanazawa)](https://x.com/cadofkanazawa) までお寄せください。

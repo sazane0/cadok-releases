@@ -1,5 +1,5 @@
 ---
-title: "Rust製2D CADで10万図形を0.01msスナップする｜hecs + rstar 空間インデックス設計と実測"
+title: "Rust製2D CADで10万図形を0.02msスナップする｜hecs + rstar 空間インデックス設計と実測"
 emoji: "⚡"
 type: "tech"
 topics: ["rust", "egui", "webassembly", "cad", "algorithm"]
@@ -34,7 +34,7 @@ Rust + `wgpu` + `egui` で開発している 2D 建築・製図 CAD **「CADOK�
 
 | WEB版（Wasm）実測項目 | 計測結果 |
 | :--- | :--- |
-| **Wasm バイナリサイズ** | `22.1 MB`（`23,173,165 bytes`） |
+| **Wasm バイナリサイズ** | `21.5 MiB`（`22,501,041 bytes`） |
 | **LCP（初期スプラッシュ表示）** | `293 ms`（TTFB `36 ms` / CLS `0.00`） |
 | **コールドロード → キャンバス起動完了** | **約 `5.24 秒`**（キャッシュ無効状態での計測） |
 
@@ -105,6 +105,7 @@ assert!(dist <= 10.0 + EPSILON);
 
 - [Rust + wgpu + egui で2D建築CADを自作｜DesktopとWasmを単一コードベースで両立した設計](https://zenn.dev/cadok/articles/zenn_rust_wasm_mcp_cad)
 - [サーバー送信なしでJWW/DXF/DWGを開く｜Rust + WebAssembly 製 2D CAD の互換・ブラウザ設計](https://zenn.dev/cadok/articles/zenn_wasm_jww_dxf_dwg_cad)
+- [Rust製2D CADにローカルMCPサーバーを自作してAI作図させる設計（自動起動・安全策）](https://zenn.dev/cadok/articles/zenn_deterministic_cad_mcp)
 
 ---
 
